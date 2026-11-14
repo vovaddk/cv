@@ -5,8 +5,8 @@ describe('cv data', () => {
   it('has every section filled', () => {
     expect(cv.summary.length).toBeGreaterThan(0);
     expect(cv.contacts).toHaveLength(3);
-    expect(cv.projects).toHaveLength(6);
-    expect(cv.experience).toHaveLength(2);
+    expect(cv.projects).toHaveLength(4);
+    expect(cv.experience).toHaveLength(3);
     expect(cv.education).toHaveLength(2);
     expect(cv.techSkills.length).toBeGreaterThan(0);
     expect(cv.softSkills.length).toBeGreaterThan(0);
@@ -34,7 +34,7 @@ describe('personJsonLd', () => {
   it('lists schools and skills from the data', () => {
     expect(ld.alumniOf.map((a) => a.name)).toEqual([
       'Khmelnytskyi National University',
-      'Khmelnytsky Polytechnic College',
+      'Khmelnytskyi Polytechnic Professional College',
     ]);
     expect(ld.knowsAbout).toEqual(cv.techSkills);
   });

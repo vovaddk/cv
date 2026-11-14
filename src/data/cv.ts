@@ -46,7 +46,7 @@ export const cv: Cv = {
   name: 'Vova Dudnyk',
   profession: 'Junior Back-End Developer (C#, .NET)',
   summary:
-    '3 years of commercial web development, now focused on back-end work in C#, ASP.NET Core and SQL Server, with clean, tested code.',
+    'Junior in C# and .NET, backed by 3 years of commercial web work: WordPress, PHP, JavaScript, React and Node.js.',
   contacts: [
     { kind: 'email', label: 'dudnvova@gmail.com', href: 'mailto:dudnvova@gmail.com' },
     { kind: 'github', label: 'GitHub', href: 'https://github.com/vovaddk' },
@@ -72,18 +72,6 @@ export const cv: Cv = {
       stack: ['C#', 'ASP.NET Core', 'BenchmarkDotNet', 'Canvas'],
     },
     {
-      name: 'Pulse Monitor',
-      url: 'https://github.com/vovaddk/pulse-monitor',
-      summary: 'Uptime monitor with incidents, webhooks and a status page.',
-      stack: ['Node.js', 'Hono', 'SQLite', 'React'],
-    },
-    {
-      name: 'Tabby',
-      url: 'https://github.com/vovaddk/tabby',
-      summary: 'Expense splitter with exact money math and debt settlement.',
-      stack: ['Next.js', 'TypeScript', 'Drizzle'],
-    },
-    {
       name: 'ikadcloset.com',
       url: 'https://ikadcloset.com/',
       summary: 'Production WordPress site built for a client.',
@@ -92,16 +80,26 @@ export const cv: Cv = {
   ],
   experience: [
     {
-      title: 'WordPress / Full-Stack Developer',
-      period: 'December 2023 - Present',
+      title: 'Middle WordPress Developer',
+      company: 'DROAM',
+      period: '2026 - Present',
       location: 'Ukraine',
       duties: [
-        'Delivered 15+ production sites, including WooCommerce stores',
-        'Built custom themes and Elementor widgets in OOP PHP',
-        'Wrote plugins for external API integrations',
-        'Built features for a commercial React / Node.js app',
+        'Custom themes, plugins and Elementor widgets in OOP PHP',
+        'Plugins for external API integrations and form logic',
         'Raised Lighthouse scores from ~55 to 85',
-        'Turned Figma designs into responsive layouts; automated workflows with n8n',
+        'News pipeline automated with n8n and the Claude API',
+      ],
+    },
+    {
+      title: 'WordPress Developer',
+      company: 'Global Partner Soft',
+      period: '2023 - 2025',
+      location: 'Ukraine',
+      duties: [
+        'Corporate sites and WooCommerce stores for clients',
+        'Rebuilt existing themes from scratch',
+        'SEO, Lighthouse audits and page-speed work',
       ],
     },
     {
@@ -115,13 +113,13 @@ export const cv: Cv = {
   education: [
     {
       school: 'Khmelnytskyi National University',
-      major: "Computer Engineering: Bachelor's 2024, Master's 2026",
+      major: "Information Systems and Technologies: Bachelor's 2024, Master's 2026",
       period: '2021 - 2026',
       location: 'Ukraine',
     },
     {
-      school: 'Khmelnytsky Polytechnic College',
-      major: 'Computer engineering',
+      school: 'Khmelnytskyi Polytechnic Professional College',
+      major: 'Junior Specialist, Information Systems and Technologies',
       period: 'September 2017 - June 2021',
       location: 'Ukraine',
     },
