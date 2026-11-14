@@ -1,0 +1,32 @@
+---
+import { siGithub, siTelegram } from 'simple-icons';
+
+// Icons are inlined at build time: no hotlinked images, no icon font.
+const paths = {
+  github: siGithub.path,
+  telegram: siTelegram.path,
+  email:
+    'M2.25 4.5h19.5c.41 0 .75.34.75.75v13.5c0 .41-.34.75-.75.75H2.25a.75.75 0 0 1-.75-.75V5.25c0-.41.34-.75.75-.75Zm.75 2.06v11.69h18V6.56l-8.53 6.4a.75.75 0 0 1-.9 0Zm16.75-.56H4.25L12 11.81Z',
+  arrow: 'M7 5.5h11.5V17h-2V8.91l-9.8 9.8-1.41-1.42 9.8-9.79H7Z',
+  print:
+    'M6 2.5h12v5h1.75A2.25 2.25 0 0 1 22 9.75v6.5a2.25 2.25 0 0 1-2.25 2.25H18v3H6v-3H4.25A2.25 2.25 0 0 1 2 16.25v-6.5A2.25 2.25 0 0 1 4.25 7.5H6Zm2 5h8v-3H8Zm0 12h8V14H8Zm10-3h1.75a.25.25 0 0 0 .25-.25v-6.5a.25.25 0 0 0-.25-.25H4.25a.25.25 0 0 0-.25.25v6.5c0 .14.11.25.25.25H6V12h12Z',
+} as const;
+
+interface Props {
+  name: keyof typeof paths;
+  size?: number;
+}
+
+const { name, size = 18 } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={paths[name]} fill-rule="evenodd"></path>
+</svg>

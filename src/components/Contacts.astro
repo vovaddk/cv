@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import { cv } from '../data/cv';
+import photo from '../assets/photo.png';
+import Icon from './Icon.astro';
+
+const printable = (href: string) => href.replace(/^mailto:|^https:\/\//, '');
+---
+
+<section class="contacts" aria-labelledby="contacts-title">
+  <Image
+    src={photo}
+    alt=""
+    width={112}
+    height={112}
+    densities={[1, 2]}
+    class="avatar"
+    loading="eager"
+  />
+  <h2 class="section-title" id="contacts-title">
+    Contacts
+  </h2>
+  <ul class="list">
+    {cv.contacts.map((c) => (
+      <li>
+        <a
+          href={c.href}
+          data-print={c.kind === 'email' ? undefined : printable(c.href)}
+          {...(c.kind === 'email' ? {} : { rel: 'me' })}
+        >
+          <Icon name={c.kind} />
+          <span>{c.label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .avatar {
+    display: block;
+    width: 112px;
+    height: 112px;
+    margin-bottom: var(--space-5);
+    border-radius: 50%;
+  }
+
+  .list {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  a :global(svg) {
+    flex: none;
+    color: var(--blue);
+  }
+
+  a:hover span {
+    color: var(--blue);
+    text-decoration: underline;
+  }
+
+  @media print {
+    .avatar {
+      width: 80px;
+      height: 80px;
+      margin-bottom: var(--space-4);
+    }
+
+    a {
+      min-height: 0;
+      padding-block: 2px;
+    }
+
+    a[data-print] {
+      flex-wrap: wrap;
+      column-gap: var(--space-3);
+    }
+
+    a[data-print]::after {
+      content: attr(data-print);
+      flex-basis: 100%;
+      padding-left: calc(18px + var(--space-3));
+      color: var(--muted);
+      font-size: 0.85em;
+    }
+  }
+</style>

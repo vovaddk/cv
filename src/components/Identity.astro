@@ -1,0 +1,41 @@
+---
+import { cv } from '../data/cv';
+---
+
+<header class="identity">
+  <h1 class="name">{cv.name}</h1>
+  <p class="profession">{cv.profession}</p>
+  <p class="summary">{cv.summary}</p>
+</header>
+
+<style>
+  .identity {
+    padding-bottom: var(--space-5);
+    border-bottom: 3px solid var(--blue-bright);
+  }
+
+  .name {
+    font-size: var(--step-4);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .profession {
+    margin-top: var(--space-2);
+    font-size: var(--step-1);
+    font-weight: 500;
+    color: var(--blue);
+  }
+
+  .summary {
+    margin-top: var(--space-3);
+    max-width: 60ch;
+  }
+
+  @media print {
+    .name {
+      font-size: 2.6rem;
+    }
+  }
+</style>

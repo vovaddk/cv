@@ -1,0 +1,73 @@
+---
+import { cv } from '../data/cv';
+---
+
+<section class="skills" aria-labelledby="tech-title">
+  <h2 class="section-title" id="tech-title">
+    Tech Skills
+  </h2>
+  <ul class="tags">
+    {cv.techSkills.map((s) => (
+      <li>{s}</li>
+    ))}
+  </ul>
+</section>
+<section class="skills" aria-labelledby="soft-title">
+  <h2 class="section-title" id="soft-title">
+    Soft Skills
+  </h2>
+  <ul class="soft">
+    {cv.softSkills.map((s) => (
+      <li>{s}</li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .skills + .skills {
+    margin-top: var(--space-6);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .tags li {
+    padding: 0.2rem 0.7rem;
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--blue);
+    background: var(--paper);
+    border: 1px solid #c6d7ee;
+    border-radius: 999px;
+  }
+
+  .soft {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .soft li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+
+  .soft li::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    background: var(--blue-bright);
+    border-radius: 1px;
+    transform: translateY(-2px);
+  }
+
+  @media print {
+    .skills + .skills {
+      margin-top: var(--space-5);
+    }
+  }
+</style>

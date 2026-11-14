@@ -1,0 +1,124 @@
+---
+import { cv } from '../data/cv';
+import Icon from './Icon.astro';
+
+const host = (url: string) => url.replace(/^https:\/\//, '').replace(/\/$/, '');
+---
+
+<section aria-labelledby="projects-title">
+  <h2 class="section-title" id="projects-title">
+    Projects
+  </h2>
+  <ul class="projects">
+    {cv.projects.map((p) => (
+      <li class="project">
+        <a class="link" href={p.url}>
+          <span class="name">{p.name}</span>
+          <Icon name="arrow" size={14} />
+        </a>
+        <span class="host meta">{host(p.url)}</span>
+        <p class="summary">{p.summary}</p>
+        <ul class="stack" aria-label={`${p.name} tech stack`}>
+          {p.stack.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-3);
+  }
+
+  .project {
+    position: relative;
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .project:hover {
+    border-color: var(--blue-bright);
+    box-shadow: 0 6px 18px -12px rgb(21 101 192 / 0.6);
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /* Whole card is clickable; the link itself stays the only focus stop. */
+  .link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .link :global(svg) {
+    color: var(--blue);
+    transition: transform 0.2s ease;
+  }
+
+  .project:hover .link :global(svg) {
+    transform: translate(2px, -2px);
+  }
+
+  .host {
+    overflow-wrap: anywhere;
+  }
+
+  .summary {
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    margin-top: var(--space-1);
+  }
+
+  .stack li {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .stack li + li::before {
+    content: '/';
+    margin-right: var(--space-2);
+    color: var(--rule);
+  }
+
+  @media print {
+    .projects {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2);
+    }
+
+    .project {
+      padding: var(--space-2) var(--space-3);
+      break-inside: avoid;
+    }
+
+    .link :global(svg) {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+import { cv } from '../data/cv';
+---
+
+<section aria-labelledby="education-title">
+  <h2 class="section-title" id="education-title">
+    Education
+  </h2>
+  <ol class="degrees">
+    {cv.education.map((d) => (
+      <li class="degree">
+        <h3 class="school">{d.school}</h3>
+        <p class="major">{d.major}</p>
+        <p class="meta">
+          {d.period} | {d.location}
+        </p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .degrees {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--space-4) var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .degree {
+    break-inside: avoid;
+  }
+
+  .school {
+    font-size: var(--step-0);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .major {
+    color: var(--ink);
+  }
+</style>

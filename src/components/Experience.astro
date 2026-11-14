@@ -1,0 +1,88 @@
+---
+import { cv } from '../data/cv';
+---
+
+<section aria-labelledby="experience-title">
+  <h2 class="section-title" id="experience-title">
+    Work Experience
+  </h2>
+  <ol class="timeline">
+    {cv.experience.map((job) => (
+      <li class="entry">
+        <h3 class="title">
+          {job.title}
+          {job.company && <span class="company">{job.company}</span>}
+        </h3>
+        <p class="when meta">
+          {job.period} | {job.location}
+        </p>
+        <ul class={job.duties.length > 4 ? 'duties duties--columns' : 'duties'}>
+          {job.duties.map((d) => (
+            <li>{d}</li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .timeline {
+    display: grid;
+    gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  .entry {
+    break-inside: avoid;
+  }
+
+  .title {
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .company {
+    display: block;
+    font-size: var(--step-0);
+    font-weight: 500;
+    color: var(--blue);
+  }
+
+  .when {
+    margin-top: 0.1rem;
+  }
+
+  .duties {
+    margin-top: var(--space-3);
+  }
+
+  .duties--columns {
+    columns: 2 15rem;
+    column-gap: var(--space-6);
+  }
+
+  .duties li {
+    position: relative;
+    padding-left: 1rem;
+    break-inside: avoid;
+  }
+
+  .duties li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.8em;
+    width: 0.45rem;
+    height: 1px;
+    background: var(--blue-bright);
+  }
+
+  @media print {
+    .duties--columns {
+      columns: 2;
+    }
+  }
+</style>

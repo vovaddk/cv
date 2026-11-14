@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import Toolbar from '../components/Toolbar.astro';
+import Identity from '../components/Identity.astro';
+import Contacts from '../components/Contacts.astro';
+import Projects from '../components/Projects.astro';
+import Experience from '../components/Experience.astro';
+import Education from '../components/Education.astro';
+import Skills from '../components/Skills.astro';
+import { cv, personJsonLd } from '../data/cv';
+
+const pageUrl = new URL(import.meta.env.BASE_URL, Astro.site).href;
+---
+
+<Base
+  title={`${cv.name} — ${cv.profession} CV`}
+  description={`CV of ${cv.name}, ${cv.profession}: projects, work experience, education and skills.`}
+  jsonLd={personJsonLd(cv, pageUrl)}
+>
+  <div class="desk">
+    <Toolbar />
+    <main id="cv" class="sheet" tabindex="-1">
+      <div class="area-head">
+        <Identity />
+      </div>
+      <aside class="area-contacts" aria-label="Contacts">
+        <Contacts />
+      </aside>
+      <div class="area-main">
+        <Projects />
+        <Experience />
+        <Education />
+      </div>
+      <aside class="area-skills" aria-label="Skills">
+        <Skills />
+      </aside>
+    </main>
+  </div>
+</Base>
+
+<style>
+  .desk {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: var(--space-5) var(--space-4) var(--space-7);
+  }
+
+  .sheet {
+    --pad: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: 'head' 'contacts' 'main' 'skills';
+    gap: var(--space-6);
+    padding: var(--pad);
+    background: var(--paper);
+    border-radius: var(--radius);
+    box-shadow:
+      0 1px 2px rgb(23 32 48 / 0.06),
+      0 24px 48px -24px rgb(23 32 48 / 0.28);
+  }
+
+  .sheet:focus {
+    outline: none;
+  }
+
+  .area-head {
+    grid-area: head;
+  }
+
+  .area-contacts {
+    grid-area: contacts;
+  }
+
+  .area-main {
+    grid-area: main;
+    display: grid;
+    gap: var(--space-6);
+    align-content: start;
+  }
+
+  .area-skills {
+    grid-area: skills;
+  }
+
+  @media (min-width: 52rem) {
+    /* Left rail: contacts on top, skills below; the CV body runs down the right. */
+    .sheet {
+      grid-template-columns: var(--rail) 1fr;
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas:
+        'contacts head'
+        'contacts main'
+        'skills main';
+      column-gap: calc(var(--pad) * 2);
+      row-gap: var(--space-6);
+      background: linear-gradient(
+        to right,
+        var(--blue-tint) calc(var(--pad) + var(--rail) + var(--pad)),
+        var(--paper) 0
+      );
+    }
+
+    .area-contacts {
+      grid-row: 1 / span 2;
+      align-self: start;
+    }
+
+    .area-skills {
+      grid-row: 3;
+    }
+  }
+
+  @media print {
+    .desk {
+      max-width: none;
+      padding: 0;
+    }
+
+    .sheet {
+      --pad: 0;
+      --rail: 14rem;
+      grid-template-columns: var(--rail) 1fr;
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas:
+        'contacts head'
+        'contacts main'
+        'skills main';
+      column-gap: 2.25rem;
+      row-gap: var(--space-5);
+      background: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .area-contacts {
+      grid-row: 1 / span 2;
+    }
+
+    .area-main {
+      gap: var(--space-5);
+    }
+  }
+</style>
