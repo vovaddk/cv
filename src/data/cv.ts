@@ -44,9 +44,9 @@ export interface Cv {
 
 export const cv: Cv = {
   name: 'Vova Dudnyk',
-  profession: 'Junior Back-End Developer (C#, .NET)',
+  profession: 'Full-Stack Developer (.NET / Node.js / TypeScript)',
   summary:
-    'Junior in C# and .NET, backed by 3 years of commercial web work: WordPress, PHP, JavaScript, React and Node.js.',
+    'Full-stack developer with 3 years of commercial web work (WordPress, PHP, React, Node.js) and tested back ends in C# / .NET and Node.js.',
   contacts: [
     { kind: 'email', label: 'dudnvova@gmail.com', href: 'mailto:dudnvova@gmail.com' },
     { kind: 'github', label: 'GitHub', href: 'https://github.com/vovaddk' },
@@ -56,20 +56,32 @@ export const cv: Cv = {
     {
       name: 'Stockroom WMS',
       url: 'https://github.com/vovaddk/stockroom-wms',
-      summary: 'WMS API: receiving, put-away, FEFO picking, stock ledger, scanner UI.',
+      summary: 'WMS API: receiving, FEFO picking, stock ledger, scanner UI.',
       stack: ['ASP.NET Core', 'EF Core', 'SQL Server', 'xUnit', 'JS'],
     },
     {
       name: 'WMS Integration Hub',
       url: 'https://github.com/vovaddk/wms-integration-hub',
-      summary: 'ERP order import: idempotent webhooks, inbox/outbox, T-SQL reports.',
+      summary: 'ERP import: idempotent webhooks, inbox/outbox.',
       stack: ['.NET Worker', 'Dapper', 'T-SQL', 'Polly'],
     },
     {
-      name: 'Slotting Twin',
-      url: 'https://github.com/vovaddk/slotting-twin',
-      summary: 'Warehouse digital twin: ABC slotting and pick-route optimisation.',
-      stack: ['C#', 'ASP.NET Core', 'BenchmarkDotNet', 'Canvas'],
+      name: 'Tabby',
+      url: 'https://github.com/vovaddk/tabby',
+      summary: 'Expense splitter: auth, exact money math, e2e tests.',
+      stack: ['Next.js', 'TypeScript', 'Drizzle', 'Playwright'],
+    },
+    {
+      name: 'Sketchroom',
+      url: 'https://github.com/vovaddk/sketchroom',
+      summary: 'Real-time whiteboard with offline merge.',
+      stack: ['TypeScript', 'Yjs', 'WebSockets', 'SQLite'],
+    },
+    {
+      name: 'Siteaudit',
+      url: 'https://github.com/vovaddk/siteaudit',
+      summary: 'CLI that audits SEO and accessibility.',
+      stack: ['Node.js', 'TypeScript', 'CLI'],
     },
     {
       name: 'ikadcloset.com',
@@ -102,13 +114,6 @@ export const cv: Cv = {
         'SEO, Lighthouse audits and page-speed work',
       ],
     },
-    {
-      title: 'System Administrator',
-      company: 'Khmelnytsky City Council',
-      period: 'August 2020 - December 2020',
-      location: 'Ukraine',
-      duties: ['Maintained servers and workstations'],
-    },
   ],
   education: [
     {
@@ -134,7 +139,7 @@ export const cv: Cv = {
     'xUnit',
     'OOP, SOLID, patterns',
     'JavaScript / TypeScript',
-    'React',
+    'React / Next.js',
     'Node.js',
     'PHP / WordPress',
     'HTML / CSS',

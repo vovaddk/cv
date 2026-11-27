@@ -1,5 +1,7 @@
 # CV — Vova Dudnyk
 
+[![CI](https://github.com/vovaddk/cv/actions/workflows/ci.yml/badge.svg)](https://github.com/vovaddk/cv/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 My one-page CV as a small Astro site: a paper-style sheet on screen and a clean single A4 page when printed or saved as PDF.
 
 **Live demo:** https://vovaddk.github.io/cv/
