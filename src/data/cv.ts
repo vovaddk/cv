@@ -78,10 +78,10 @@ export const cv: Cv = {
       stack: ['TypeScript', 'Yjs', 'WebSockets', 'SQLite'],
     },
     {
-      name: 'Siteaudit',
-      url: 'https://github.com/vovaddk/siteaudit',
-      summary: 'CLI that audits SEO and accessibility.',
-      stack: ['Node.js', 'TypeScript', 'CLI'],
+      name: 'Slotting Twin',
+      url: 'https://github.com/vovaddk/slotting-twin',
+      summary: 'Warehouse slotting and pick-route optimisation.',
+      stack: ['C#', '.NET', 'BenchmarkDotNet'],
     },
     {
       name: 'ikadcloset.com',
